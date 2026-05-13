@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GOLDEN NOOK | Exclusive Urban Escape</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #b8962d;
+            --dark: #0a0a0a;
+            --surface: #161616;
+            --text-light: #e0e0e0;
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Montserrat', sans-serif;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--dark); color: var(--text-light); font-family: var(--sans); overflow-x: hidden; }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* --- Premium Navigation --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(184, 150, 45, 0.2);
+        }
+
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: screen; 
+            filter: brightness(1.1);
+        }
+
+        .nav-links { display: flex; gap: 3rem; list-style: none; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 200;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* --- Cinematic Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .hero-content h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.5s forwards 0.5s;
+        }
+
+        .hero-content p {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s forwards 1s;
+        }
+
+        /* --- Section Styling --- */
+        section { padding: 120px 10%; }
+        .section-tag { color: var(--gold); letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 1rem; display: block; }
+        .section-title { font-family: var(--serif); font-size: 3.5rem; margin-bottom: 3rem; font-weight: 300; }
+
+        /* --- Featured Amenities --- */
+        .amenities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .amenity-box {
+            background: var(--surface);
+            padding: 3.5rem 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .amenity-box:hover {
+            border-color: var(--gold);
+            background: rgba(184, 150, 45, 0.05);
+            transform: scale(1.02);
+        }
+
+        .amenity-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+        .amenity-box h3 { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 1rem; }
+
+        /* --- Luxury Button --- */
+        .btn-luxury {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.7rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-luxury:hover {
+            color: black;
+            background: var(--gold);
+            box-shadow: 0 0 30px rgba(184, 150, 45, 0.3);
+        }
+
+        /* --- Gallery Grid --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            filter: grayscale(20%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--surface);
+            padding: 80px 10% 120px;
+            border-top: 1px solid rgba(184, 150, 45, 0.1);
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 50px;
+            margin-bottom: 2rem;
+            mix-blend-mode: screen;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+
+        /* --- Floating Booking Card --- */
+        .booking-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 22, 22, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(184, 150, 45, 0.3);
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 80%;
+                background: var(--surface);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .booking-bar { width: 90%; flex-direction: column; border-radius: 20px; text-align: center; gap: 0.5rem; }
+            .section-title { font-size: 2.5rem; }
+            .logo-container { height: 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="nav">
+        <a href="#" class="logo-container">
+            <img src="img/logo.png" alt="The Golden Nook Logo" class="logo-img">
+        </a>
+        
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">The Suite</a></li>
+            <li><a href="#amenities">Experiences</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><button class="btn-luxury" style="padding: 0.8rem 1.5rem;">Reserve</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p>Elegance Redefined</p>
+            <h1>The Master Suite</h1>
+            <a href="#about" class="btn-luxury">Explore the space</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <span class="section-tag" data-aos="fade-right">THE SPACE</span>
+        <h2 class="section-title" data-aos="fade-up">A Sanctuary Above <br>The Vibrant City.</h2>
+        <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
+            <p style="flex: 1; min-width: 300px; font-weight: 200; line-height: 2; color: #aaa;">
+                Designed for those who seek the finer things in life. Our staycation unit at 
+                <strong>The Golden Nook</strong> offers an unparalleled living experience 
+                where luxury meets the comfort of home.
+            </p>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="img/3.jpg" style="width: 100%; border-radius: 2px;" data-aos="zoom-in">
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities" style="background: #0f0f0f;">
+        <span class="section-tag">CURATED EXPERIENCES</span>
+        <h2 class="section-title">Beyond Comfort</h2>
+        <div class="amenities-container">
+            <div class="amenity-box" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-water-ladder"></i>
+                <h3>Infinity Pool</h3>
+                <p style="font-weight: 200; opacity: 0.7;">Breathtaking views of the skyline while you swim.</p>
+            </div>
+            <div class="amenity-box" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-wine-glass"></i>
+                <h3>Private Bar</h3>
+                <p style="font-weight: 200; opacity: 0.7;">Fully stocked mini-bar with curated selections.</p>
+            </div>
+            <div class="amenity-box" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-cloud-moon"></i>
+                <h3>Premium Stay</h3>
+                <p style="font-weight: 200; opacity: 0.7;">Quality linens and aesthetics for a golden experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <span class="section-tag">COLLECTION</span>
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="fade-up"><img src="img/2.jpg" alt="1"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/3.jpg" alt="2"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="img/4.jpg" alt="3"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="150"><img src="img/5.jpg" alt="4"></div>
+            <div class="gallery-item" data-aos="fade-up"><img src="img/6.jpg" alt="5"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/7.jpg" alt="6"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="img/8.jpg" alt="7"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="150"><img src="img/9.jpg" alt="8"></div>
+            <div class="gallery-item" data-aos="fade-up"><img src="img/10.jpg" alt="9"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/11.jpg" alt="10"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/13.jpg" alt="11"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/10.jpg" alt="12"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/12.jpg" alt="13"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="50"><img src="img/1.jpg" alt="14"></div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="img/logo.png" alt="The Golden Nook Logo" class="footer-logo">
+        <div class="social-links">
+            <a href="https://www.facebook.com/thegoldennookph"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/thegoldennookph?fbclid=IwY2xjawRxjTNleHRuA2FlbQIxMABicmlkETFqdnFLZlJvZzh2ZzlyR0tpc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHn1b2K3zqIIxzaIZ0x7TtGoJvTSEUWRUhxPtCLVVKl6WvOqwT30lvaBxS-j0_aem_xeKnhnXm9xU0v5e2k5gp3g">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="mailto:hello@goldennook.com"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <p class="copyright">© 2026 The Golden Nook Staycation PH. All Rights Reserved.</p>
+    </footer>
+
+    <div class="booking-bar" data-aos="fade-up" data-aos-offset="0">
+        <div style="font-size: 0.8rem; letter-spacing: 1px;">
+            <span style="color: var(--gold); font-weight: 600;">₱4,500</span> / NIGHT
+        </div>
+        <button class="btn-luxury" onclick="alert('Proceeding to Booking System...')">Book Your Stay</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        // Navbar scroll effect
+        window.onscroll = function() {
+            if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
+                document.getElementById("nav").classList.add("scrolled");
+            } else {
+                document.getElementById("nav").classList.remove("scrolled");
+            }
+        };
+
+        // Mobile Hamburger Logic
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const links = document.querySelectorAll('.nav-links li a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change icon from bars to X
+            const icon = hamburger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Close menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+    </script>
+</body>
+</html>
