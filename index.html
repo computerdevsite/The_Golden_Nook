@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE GOLDEN NOOK | Exclusive Urban Escape</title>
     
-    <!-- Fonts & Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -149,6 +148,123 @@
         .amenity-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
         .amenity-box h3 { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 1rem; }
 
+        /* --- Custom Premium Calendar Styling --- */
+        .availability-section {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(184, 150, 45, 0.1);
+        }
+        .calendar-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid rgba(184, 150, 45, 0.2);
+            padding: 2.5rem;
+            border-radius: 4px;
+        }
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+        .calendar-controls h3 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: 300;
+            text-align: center;
+        }
+        .calendar-btn {
+            background: transparent;
+            border: 1px solid rgba(184, 150, 45, 0.4);
+            color: var(--gold);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .calendar-btn:hover {
+            background: var(--gold);
+            color: black;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+        .weekday-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            opacity: 0.8;
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .calendar-day {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            min-height: 85px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.9rem;
+            border-radius: 2px;
+            position: relative;
+        }
+        .calendar-day.empty {
+            background: transparent;
+            border: none;
+            min-height: auto;
+        }
+        .day-status {
+            font-size: 0.65rem;
+            width: 100%;
+            text-align: center;
+            padding: 4px 2px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-top: auto;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .status-available {
+            background: rgba(46, 117, 89, 0.2);
+            color: #52c41a;
+            border: 1px solid rgba(82, 196, 26, 0.4);
+        }
+        .status-booked {
+            background: rgba(166, 29, 36, 0.2);
+            color: #ff4d4f;
+            border: 1px solid rgba(255, 77, 79, 0.4);
+        }
+        .status-maintenance {
+            background: rgba(128, 128, 128, 0.2);
+            color: #aaaaaa;
+            border: 1px solid rgba(128, 128, 128, 0.4);
+        }
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
         /* --- Luxury Button --- */
         .btn-luxury {
             display: inline-block;
@@ -202,7 +318,7 @@
         /* --- Footer --- */
         footer {
             background: var(--surface);
-            padding: 80px 10% 120px;
+            padding: 80px 10%;
             border-top: 1px solid rgba(184, 150, 45, 0.1);
             text-align: center;
         }
@@ -238,29 +354,11 @@
             opacity: 0.5;
         }
 
-        /* --- Floating Booking Card --- */
-        .booking-bar {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(22, 22, 22, 0.8);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(184, 150, 45, 0.3);
-            padding: 1rem 2rem;
-            border-radius: 100px;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            z-index: 1000;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
         @keyframes fadeInUp {
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- Mobile Responsive --- */
+        /* --- Mobile Responsive Anti-Conflict Overlap Fix --- */
         @media (max-width: 768px) {
             .hamburger { display: block; }
             
@@ -282,9 +380,69 @@
                 right: 0;
             }
 
-            .booking-bar { width: 90%; flex-direction: column; border-radius: 20px; text-align: center; gap: 0.5rem; }
-            .section-title { font-size: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
             .logo-container { height: 45px; }
+            
+            .calendar-wrapper { 
+                padding: 1rem 0.5rem; 
+                width: 100%;
+                overflow: hidden; 
+            }
+            .calendar-controls h3 { font-size: 1.3rem; }
+            
+            .calendar-grid { 
+                gap: 3px; 
+                width: 100%;
+                min-width: 320px;
+            }
+            
+            .weekday-label { 
+                font-size: 0.65rem; 
+                letter-spacing: 0px; 
+                padding-bottom: 0.2rem;
+            }
+            
+            .calendar-day { 
+                min-height: 48px; 
+                padding: 4px 2px; 
+                font-size: 0.75rem;
+                align-items: center; 
+                justify-content: space-between;
+            }
+            
+            /* Anti-overflow technique for mobile view dots */
+            .day-status { 
+                font-size: 0px; 
+                width: 8px;
+                height: 8px;
+                border-radius: 50%; 
+                padding: 0;
+                margin: 2px auto 0 auto;
+                display: block;
+                border: none !important; 
+            }
+            
+            .status-available { background: #52c41a !important; }
+            .status-booked { background: #ff4d4f !important; }
+            .status-maintenance { background: #aaaaaa !important; }
+            
+            .calendar-legend { 
+                flex-wrap: wrap; 
+                gap: 0.8rem; 
+                justify-content: center; 
+                font-size: 0.65rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .calendar-wrapper {
+                overflow-x: auto; 
+                -webkit-overflow-scrolling: touch;
+            }
+            .calendar-grid {
+                min-width: 340px; 
+            }
         }
     </style>
 </head>
@@ -302,8 +460,8 @@
         <ul class="nav-links" id="nav-links">
             <li><a href="#about">The Suite</a></li>
             <li><a href="#amenities">Experiences</a></li>
+            <li><a href="#availability">Availability</a></li>
             <li><a href="#gallery">Gallery</a></li>
-            <li><button class="btn-luxury" style="padding: 0.8rem 1.5rem;">Reserve</button></li>
         </ul>
     </nav>
 
@@ -352,6 +510,28 @@
         </div>
     </section>
 
+    <section id="availability" class="availability-section">
+        <span class="section-tag" data-aos="fade-right">LIVE RESERVATIONS</span>
+        <h2 class="section-title" data-aos="fade-up">Room Availability</h2>
+        
+        <div class="calendar-wrapper" data-aos="fade-up">
+            <div class="calendar-controls">
+                <button class="calendar-btn" id="prev-month"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                <h3 id="calendar-title">Month Year</h3>
+                <button class="calendar-btn" id="next-month">Next <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="calendar-grid" id="calendar-grid">
+            </div>
+            
+            <div class="calendar-legend">
+                <div class="legend-item"><div class="legend-dot" style="background: #52c41a;"></div> Available</div>
+                <div class="legend-item"><div class="legend-dot" style="background: #ff4d4f;"></div> Booked</div>
+                <div class="legend-item"><div class="legend-dot" style="background: #aaaaaa;"></div> Maintenance</div>
+            </div>
+        </div>
+    </section>
+
     <section id="gallery">
         <span class="section-tag">COLLECTION</span>
         <h2 class="section-title">Gallery</h2>
@@ -386,17 +566,15 @@
         <p class="copyright">© 2026 The Golden Nook Staycation PH. All Rights Reserved.</p>
     </footer>
 
-    <div class="booking-bar" data-aos="fade-up" data-aos-offset="0">
-        <div style="font-size: 0.8rem; letter-spacing: 1px;">
-            <span style="color: var(--gold); font-weight: 600;">₱4,500</span> / NIGHT
-        </div>
-        <button class="btn-luxury" onclick="alert('Proceeding to Booking System...')">Book Your Stay</button>
-    </div>
-
-    <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 1200, once: true });
+
+        // =========================================================================
+        // 🛠️ CONFIGURATION PIPELINE
+        // =========================================================================
+        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4qcWbDlW-bsFoBfkKnP-VYSMNskr4KLGoOCb-nhFLWlsdhT1ckRRty2kZkCbpg_dYDQ/exec";
+        const ROOM_NAME = "villa-a";
 
         // Navbar scroll effect
         window.onscroll = function() {
@@ -414,20 +592,104 @@
 
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            // Change icon from bars to X
             const icon = hamburger.querySelector('i');
             icon.classList.toggle('fa-bars');
             icon.classList.toggle('fa-xmark');
         });
 
-        // Close menu when a link is clicked
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                const icon = hamburger.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-xmark');
+        // =========================================================================
+        // LIVE CALENDAR ENGINE
+        // =========================================================================
+        let currentDate = new Date();
+        let sheetStatusMapping = {};
+
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        async function fetchRoomAvailability() {
+            try {
+                const response = await fetch(`${APP_SCRIPT_URL}?action=getRoomAvailability&room=${encodeURIComponent(ROOM_NAME)}`);
+                const data = await response.json();
+                
+                if (data && data.statusMapping) {
+                    sheetStatusMapping = data.statusMapping;
+                    renderCalendar(); 
+                }
+            } catch (error) {
+                console.error("Error updating:", error);
+            }
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById("calendar-grid");
+            const title = document.getElementById("calendar-title");
+            
+            grid.innerHTML = "";
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            title.innerText = `${monthNames[month]} ${year}`;
+            
+            weekDays.forEach(day => {
+                const dayLabel = document.createElement("div");
+                dayLabel.className = "weekday-label";
+                dayLabel.innerText = day;
+                grid.appendChild(dayLabel);
             });
+            
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const totalDays = new Date(year, month + 1, 0).getDate();
+            
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement("div");
+                emptyCell.className = "calendar-day empty";
+                grid.appendChild(emptyCell);
+            }
+            
+            for (let day = 1; day <= totalDays; day++) {
+                const dayCell = document.createElement("div");
+                dayCell.className = "calendar-day";
+                
+                const dayNumber = document.createElement("span");
+                dayNumber.innerText = day;
+                dayCell.appendChild(dayNumber);
+                
+                const formattedDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const rawStatus = sheetStatusMapping[formattedDateStr];
+                const sheetStatus = rawStatus ? rawStatus.toString().toLowerCase().trim() : "available";
+                
+                const statusBadge = document.createElement("div");
+                statusBadge.className = "day-status";
+                
+                if (sheetStatus === "booked" || sheetStatus === "reserved") {
+                    statusBadge.className += " status-booked";
+                    statusBadge.innerText = "Booked";
+                } else if (sheetStatus === "maintenance" || sheetStatus === "pending" || sheetStatus === "blocked") {
+                    statusBadge.className += " status-maintenance";
+                    statusBadge.innerText = "Maintenance";
+                } else {
+                    statusBadge.className += " status-available";
+                    statusBadge.innerText = "Available";
+                }
+                
+                dayCell.appendChild(statusBadge);
+                grid.appendChild(dayCell);
+            }
+        }
+
+        document.getElementById("prev-month").addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById("next-month").addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            fetchRoomAvailability();
+            // Auto-refresh data bawat 60 segundo (60000ms)
+            setInterval(fetchRoomAvailability, 60000);
         });
     </script>
 </body>
